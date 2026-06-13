@@ -24,7 +24,7 @@ class Test0neAdminPage:
 
         WebDriverWait(self.driver, 10).until(EC.url_contains("dashboard"))
 
-        assert "dashboard" not in self.driver.current_url, "Sorry, Login Failed!!"
+        assert "dashboard" in self.driver.current_url, "Sorry, Login Failed!!"
 
   
     def test_invalid_login(self, setup):
@@ -38,6 +38,7 @@ class Test0neAdminPage:
         login_page.click_login()
 
         assert "dashboard" not in self.driver.current_url, "Sorry, You were able to login with invalid username!!"
+        print("you did it correctly")
         
 
     def test_empty_fields(self, setup):
